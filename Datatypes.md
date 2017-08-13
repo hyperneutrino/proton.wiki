@@ -21,7 +21,7 @@ A string is a sequence of characters. Use this datatype to store text informatio
 A list (a.k.a. array) is an ordered collection of values that can have duplicate elements. This is the most common datatype for storing a variable about of values.
 
 ### `tuple`
-A tuple is an ordered collection of values that can have duplicate elements. I really don't get what the difference between a tuple and a list is, other than one uses round brackets and has a bunch of weird commas and the other uses square brackets.
+A tuple is an immutable ordered collection of values that can have duplicate elements; similar to a list, but safer and immutable.
 
 ### `dict`
 A dict is an unordered collection of `key :> value` pairs, representing a surjective relation. Use this datatype to store values that are attributed to another certain value. Note that the keys must be hashable (TODO: make it work otherwise)
