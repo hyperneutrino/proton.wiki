@@ -29,7 +29,7 @@ Keywords are special words that mean things, like `for` and `if`. This is a list
 `if`, `else`, `unless`, `while`, `for`, `try`, `except`, `exist not`, `exist`, `exists not`, `exists`, `break`, `continue`, `import`, `include`, `as`, `from`, `to`, `by`, `timeof`
 
 `unless` - essentially a backwards if statement. More in the Control Flow section  
-`exist not`, `exist`, `exists not`, `exists` - check if a variable is defined. More in the Unique Features section  
+`exist not`, `exist`, `exists not`, `exists` - check if a variable is defined, or if the argument is a literal, return `True` since literals are always defined. More in the Unique Features section  
 `timeof` - time how long an expression takes to be evaluated. More in the Unique Features section
 
 Operators are things that join or modify expressions to compute things. This is a list of all operators, in descending order of precedence:
