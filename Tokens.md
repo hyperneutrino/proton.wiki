@@ -7,19 +7,19 @@ The rules are, in the particular order in which the lexer matches code:
 |Regex|Type|Description|
 |-----|----|-----------|
 |`#.+`|Comment|If this is matched, skip the entire line|
-|`/\*([^*]|\*[^/])*\*/`|Comment|If this is matched, skip everything in it (`/* ... */`)|
+|`/\*([^*]\|\*[^/])*\*/`|Comment|If this is matched, skip everything in it (`/* ... */`)|
 |`\d*\.\d+j`|Literal Complex Number|If it is in the form `<0+ digits>.<1+ digits>j`, then it is a complex literal. Note that `2.3ja` would still become a complex literal|
 |`\d+j`|Literal Complex Number|Same as above, except for an integer multiple of the imaginary unit|
 |`\d+\s*/\s*\d+`|Sympy Rational|If it's in the form `<digits>/<digits>`, make a Sympy Rational for precise calculation|
 |`\d*\.\d+`|Literal Floating Point Number|Digits before the decimal are unnecessary but must be present after them (this is to avoid a bug that I now cannot recall)|
 |`\d+`|Literal Integer|If it's not a complex number, a rational, or a floating point number, and it has a bunch of digits, it's probably an integer. Note that a trailing space is not necessary|
-|`"([^"\\]|\\.)*"`|Literal string|A quote with an arbitrary amount of non-quotes and non-backslashes or a backslash followed by any character. The string is evaluated using `ast.literal_eval` so strings work just like in Python. Actual newlines can be present in strings (no triple-quotes needed)|
-|`'([^'\\]|\\.)*'`|Literal string|Same as above, but with single quotes|
-|`"([^"\\]|\\.)*`|`UnclosedStringError`|Raises an error if the string is unclosed. Used by the shell to determine when to continue code across multiple lines|
-|`'([^'\\]|\\.)*`|`UnclosedStringError`|Same as above but with single quotes|
+|`"([^"\\]\|\\.)*"`|Literal string|A quote with an arbitrary amount of non-quotes and non-backslashes or a backslash followed by any character. The string is evaluated using `ast.literal_eval` so strings work just like in Python. Actual newlines can be present in strings (no triple-quotes needed)|
+|`'([^'\\]\|\\.)*'`|Literal string|Same as above, but with single quotes|
+|`"([^"\\]\|\\.)*`|`UnclosedStringError`|Raises an error if the string is unclosed. Used by the shell to determine when to continue code across multiple lines|
+|`'([^'\\]\|\\.)*`|`UnclosedStringError`|Same as above but with single quotes|
 |(no regex)|Keyword|Keywords are matched here. See the **keywords** subsection below on this page|
 |`[A-Za-z_][A-Za-z_0-9]*`|Identifier|If it starts with a letter or an underscore and is followed by any number of underscores, letters, or numbers, then it's an identifier, unless it's an operator. See the **operators** subsection below on this page|
-|`(;|,|\?|:>|->|=>)`|Special Statements|These are really simple tokens and their functionality needs not be explained until later|
+|`(;\|,\|\?\|:>\|->\|=>)`|Special Statements|These are really simple tokens and their functionality needs not be explained until later|
 |(no regex)|Operator|Operators are matched here (if not already by the Identifier section). See the **operators** subsection below on this page|
 |`[\(\)\[\]\{\}]`|Bracket|These single-byte tokens become important in the parser|
 |`\s+`|Whitespace|If it matches whitespace then skip it. This, like a comment, is not actually tokenized|
