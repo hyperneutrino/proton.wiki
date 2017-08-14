@@ -10,7 +10,6 @@ The rules are, in the particular order in which the lexer matches code:
 |`/\*([^*]\|\*[^/])*\*/`|Comment|If this is matched, skip everything in it (`/* ... */`)|
 |`\d*\.\d+j`|Literal Complex Number|If it is in the form `<0+ digits>.<1+ digits>j`, then it is a complex literal. Note that `2.3ja` would still become a complex literal|
 |`\d+j`|Literal Complex Number|Same as above, except for an integer multiple of the imaginary unit|
-|`\d+\s*/\s*\d+`|Sympy Rational|If it's in the form `<digits>/<digits>`, make a Sympy Rational for precise calculation|
 |`\d*\.\d+`|Literal Floating Point Number|Digits before the decimal are unnecessary but must be present after them (this is to avoid a bug that I now cannot recall)|
 |`\d+`|Literal Integer|If it's not a complex number, a rational, or a floating point number, and it has a bunch of digits, it's probably an integer. Note that a trailing space is not necessary|
 |`"([^"\\]\|\\.)*"`|Literal string|A quote with an arbitrary amount of non-quotes and non-backslashes or a backslash followed by any character. The string is evaluated using `ast.literal_eval` so strings work just like in Python. Actual newlines can be present in strings (no triple-quotes needed)|
